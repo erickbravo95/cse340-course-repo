@@ -51,4 +51,31 @@ const createOrganization = async (name, description, contactEmail, logoFilename)
     return result.rows[0].organization_id;
 };
 
-export {getAllOrganizations, getOrganizationDetails, createOrganization};  
+
+// Update an existing organization
+const updateOrganization = async (organizationId, name, description, contactEmail, logoFilename) => {
+    const query = `
+        UPDATE organization
+        SET name = $1,
+            description = $2,
+            contact_email = $3,
+            logo_filename = $4
+        WHERE organization_id = $5
+    `;
+
+    await db.query(query, [
+        name,
+        description,
+        contactEmail,
+        logoFilename,
+        organizationId
+    ]);
+};
+
+
+export {
+    getAllOrganizations,
+    getOrganizationDetails,
+    createOrganization,
+    updateOrganization
+};
