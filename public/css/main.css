@@ -275,3 +275,87 @@ main ul.category-tags li {
     background: var(--teal-dark);
     color: #ffffff;
 }
+
+/* New organization form */
+
+form[action="/new-organization"] {
+    max-width: 650px;
+    margin-top: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: #f8fbfd;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    transition: border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(8, 127, 121, 0.12);
+}
+
+form[action="/new-organization"] button {
+    padding: 0.85rem 1.5rem;
+    background: var(--teal);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+form[action="/new-organization"] button:hover {
+    background: var(--teal-dark);
+}
+
+/* Add organization link */
+
+main a[href="/new-organization"] {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background: var(--teal);
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+main a[href="/new-organization"]:hover {
+    background: var(--teal-dark);
+}
+
+/* Form mobile responsive */
+
+@media (max-width: 600px) {
+    form[action="/new-organization"] button {
+        width: 100%;
+    }
+}
