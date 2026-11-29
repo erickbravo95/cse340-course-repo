@@ -35,7 +35,7 @@ router.get('/categories', showCategoriesPage);
 router.get('/new-organization', showNewOrganizationForm);
 // Route to display the edit organization form
 router.get('/edit-organization/:id', showEditOrganizationForm);
-router.post('/edit-organization/:id', processEditOrganizationForm);
+router.post('/edit-organization/:id', organizationValidation, processEditOrganizationForm);
 router.post('/new-organization', organizationValidation, processNewOrganizationForm);
 
 // Detail pages

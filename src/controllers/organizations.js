@@ -97,8 +97,20 @@ const showEditOrganizationForm = async (req, res) => {
 };
 
 
+
 const processEditOrganizationForm = async (req, res) => {
     const organizationId = req.params.id;
+
+    // Check for validation errors
+    const results = validationResult(req);
+
+    if (!results.isEmpty()) {
+        results.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        return res.redirect(`/edit-organization/${organizationId}`);
+    }
 
     const { name, description, contactEmail, logoFilename } = req.body;
 
@@ -114,6 +126,7 @@ const processEditOrganizationForm = async (req, res) => {
 
     res.redirect(`/organization/${organizationId}`);
 };
+
 
 // Export any controller functions
 export { showOrganizationsPage, showOrganizationDetailsPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm };
