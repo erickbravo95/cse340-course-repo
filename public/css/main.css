@@ -544,3 +544,59 @@ form[action^="/edit-project/"] button {
 form[action^="/edit-project/"] button:hover {
     background-color: var(--teal-dark);
 }   
+
+/* Create and Edit Category Forms */
+form[action="/new-category"],
+form[action^="/edit-category/"] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form[action="/new-category"] label,
+form[action^="/edit-category/"] label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+form[action="/new-category"] input,
+form[action^="/edit-category/"] input {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+form[action="/new-category"] input:focus,
+form[action^="/edit-category/"] input:focus {
+    outline: 2px solid var(--teal);
+}
+
+form[action="/new-category"] button,
+form[action^="/edit-category/"] button {
+    background-color: var(--teal);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+form[action="/new-category"] button:hover,
+form[action^="/edit-category/"] button:hover {
+    background-color: var(--teal-dark);
+}
+
+form[action="/new-category"] button:focus-visible,
+form[action^="/edit-category/"] button:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+}
