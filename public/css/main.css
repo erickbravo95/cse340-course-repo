@@ -491,3 +491,56 @@ form[action^="/assign-categories/"] button[type="submit"] {
 form[action^="/assign-categories/"] button[type="submit"]:hover {
     background-color: var(--teal-dark);
 }
+
+/* Edit Project Form */
+form[action^="/edit-project/"] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form[action^="/edit-project/"] label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+form[action^="/edit-project/"] input,
+form[action^="/edit-project/"] textarea,
+form[action^="/edit-project/"] select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+form[action^="/edit-project/"] textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+form[action^="/edit-project/"] input:focus,
+form[action^="/edit-project/"] textarea:focus,
+form[action^="/edit-project/"] select:focus {
+    outline: 2px solid var(--teal);
+}
+
+form[action^="/edit-project/"] button {
+    background-color: var(--teal);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+form[action^="/edit-project/"] button:hover {
+    background-color: var(--teal-dark);
+}   
