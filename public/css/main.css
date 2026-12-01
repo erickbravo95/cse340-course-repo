@@ -416,3 +416,29 @@ form[action^="/edit-organization/"] button[type="submit"] {
 form[action^="/edit-organization/"] button[type="submit"]:hover {
     background-color: var(--teal-dark);
 }
+
+/* New Service Project Form */
+form[action="/new-project"] select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #f5f8fa;
+    font-size: 1rem;
+    color: var(--navy);
+}
+
+form[action="/new-project"] button[type="submit"] {
+    background-color: var(--teal);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form[action="/new-project"] button[type="submit"]:hover {
+    background-color: var(--teal-dark);
+}
