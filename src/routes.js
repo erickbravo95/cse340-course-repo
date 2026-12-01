@@ -22,8 +22,10 @@ import {
 } from './controllers/projects.js';
 
 import {
-  showCategoriesPage,
-  showCategoryDetailsPage
+    showCategoriesPage,
+    showCategoryDetailsPage,
+    showAssignCategoriesForm,
+    processAssignCategoriesForm
 } from './controllers/categories.js';
 
 import { testErrorPage } from './controllers/errors.js';
@@ -53,5 +55,9 @@ router.get('/category/:id', showCategoryDetailsPage);
 
 // Error-handling test route
 router.get('/test-error', testErrorPage);
+
+// Routes to assign categories to a project
+router.get('/assign-categories/:projectId', showAssignCategoriesForm);
+router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 export default router;

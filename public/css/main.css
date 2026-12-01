@@ -442,3 +442,52 @@ form[action="/new-project"] button[type="submit"] {
 form[action="/new-project"] button[type="submit"]:hover {
     background-color: var(--teal-dark);
 }
+
+/* Assign Categories Form */
+
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+}
+
+.category-option:hover {
+    border-color: var(--teal);
+}
+
+.category-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--teal);
+    cursor: pointer;
+}
+
+.category-option label {
+    margin: 0;
+    flex: 1;
+    cursor: pointer;
+}
+
+form[action^="/assign-categories/"] button[type="submit"] {
+    background-color: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+form[action^="/assign-categories/"] button[type="submit"]:hover {
+    background-color: var(--teal-dark);
+}
