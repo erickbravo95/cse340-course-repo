@@ -600,3 +600,27 @@ form[action^="/edit-category/"] button:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 4px;
 }
+
+/* Navigation logout button */
+nav form {
+    margin: 0;
+    padding: 0;
+    display: inline;
+}
+
+nav button {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #ffffff;
+    color: #102438;
+}

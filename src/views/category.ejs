@@ -4,29 +4,32 @@
         <h1>
             <%= category.name %>
         </h1>
-        <p>
-            <a href="/edit-category/<%= category.category_id %>">
-                Edit Category
-            </a>
-        </p>
 
-        <h2>Service Projects</h2>
+        <% if (user && user.role_name==='admin' ) { %>
+            <p>
+                <a href="/edit-category/<%= category.category_id %>">
+                    Edit Category
+                </a>
+            </p>
+            <% } %>
 
-        <% if (projects.length> 0) { %>
-            <ul>
-                <% projects.forEach(project=> { %>
-                    <li>
-                        <a href="/project/<%= project.project_id %>">
-                            <%= project.title %>
-                        </a>
-                    </li>
-                    <% }) %>
-            </ul>
-            <% } else { %>
-                <p>No service projects found for this category.</p>
-                <% } %>
+                <h2>Service Projects</h2>
 
-                    <a href="/categories">Back to Categories</a>
+                <% if (projects.length> 0) { %>
+                    <ul>
+                        <% projects.forEach(project=> { %>
+                            <li>
+                                <a href="/project/<%= project.project_id %>">
+                                    <%= project.title %>
+                                </a>
+                            </li>
+                            <% }) %>
+                    </ul>
+                    <% } else { %>
+                        <p>No service projects found for this category.</p>
+                        <% } %>
+
+                            <a href="/categories">Back to Categories</a>
     </main>
 
     <%- include('partials/footer') %>

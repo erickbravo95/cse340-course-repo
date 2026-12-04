@@ -55,9 +55,10 @@ app.use((req, res, next) => {
     }
     next(); // Pass control to the next middleware or route
 });
-// Middleware to make NODE_ENV available to all templates
+// Middleware to make global variables available to all templates
 app.use((req, res, next) => {
     res.locals.NODE_ENV = NODE_ENV;
+    res.locals.user = req.session.user || null;
     next();
 });
 // Use the imported router to handle routes
