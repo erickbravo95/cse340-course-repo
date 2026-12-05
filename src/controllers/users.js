@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { createUser, getUserByEmail } from '../models/users.js';
 import { body, validationResult } from 'express-validator';
+import { requireAuth } from '../middleware/auth.js';
 
 // User registration validation
 const userRegistrationValidation = [
@@ -118,7 +119,7 @@ const processLoginForm = async (req, res) => {
         };
 
         req.flash('success', `Welcome, ${user.name}!`);
-        return res.redirect('/');
+        return res.redirect('/dashboard');
 
     } catch (error) {
         console.error('Error logging in:', error);
@@ -140,11 +141,27 @@ const processLogout = (req, res) => {
     });
 };
 
+// Middleware to protect routes that require login
+const requireLogin = requireAuth;
+
+// Display the user dashboard
+const showDashboard = (req, res) => {
+    const user = req.session.user;
+
+    res.render('dashboard', {
+        title: 'Dashboard',
+        name: user.name,
+        email: user.email
+    });
+};
+
 export {
     showUserRegistrationForm,
     processUserRegistrationForm,
     userRegistrationValidation,
     showLoginForm,
     processLoginForm,
-    processLogout
+    processLogout,
+    requireLogin,
+    showDashboard
 };

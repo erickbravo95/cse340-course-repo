@@ -41,7 +41,9 @@ import {
     userRegistrationValidation,
     showLoginForm,
     processLoginForm,
-    processLogout
+    processLogout,
+    requireLogin,
+    showDashboard
 } from './controllers/users.js';
 
 import { requireAuth, requireRole } from './middleware/auth.js';
@@ -96,6 +98,9 @@ router.post('/login', processLoginForm);
 
 // User logout route
 router.post('/logout', requireAuth, processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
 
 // Error-handling test route
 router.get('/test-error', testErrorPage);
