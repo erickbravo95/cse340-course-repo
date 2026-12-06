@@ -1,8 +1,7 @@
 import bcrypt from 'bcrypt';
 import { createUser, getUserByEmail } from '../models/users.js';
 import { body, validationResult } from 'express-validator';
-import { requireAuth } from '../middleware/auth.js';
-
+import { requireAuth, requireRole } from '../middleware/auth.js';
 // User registration validation
 const userRegistrationValidation = [
     body('name')
@@ -24,8 +23,8 @@ const userRegistrationValidation = [
     body('password')
         .isString()
         .bail()
-        .isLength({ min: 8 })
-        .withMessage('Password must be at least 8 characters long.')
+        .isLength({ min: 7 })
+        .withMessage('Password must be at least 7 characters long.')
         .custom(value => Buffer.byteLength(value, 'utf8') <= 72)
         .withMessage('Password must not exceed 72 bytes.')
 ];
@@ -163,5 +162,6 @@ export {
     processLoginForm,
     processLogout,
     requireLogin,
-    showDashboard
+    showDashboard,
+    requireRole
 };

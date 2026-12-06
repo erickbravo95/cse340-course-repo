@@ -43,10 +43,11 @@ import {
     processLoginForm,
     processLogout,
     requireLogin,
-    showDashboard
+    showDashboard,
+    requireRole
 } from './controllers/users.js';
 
-import { requireAuth, requireRole } from './middleware/auth.js';
+import { requireAuth } from './middleware/auth.js';
 
 import { testErrorPage } from './controllers/errors.js';
 
