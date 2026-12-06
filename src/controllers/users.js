@@ -1,5 +1,9 @@
 import bcrypt from 'bcrypt';
-import { createUser, getUserByEmail } from '../models/users.js';
+import {
+    createUser,
+    getUserByEmail,
+    getAllUsers
+} from '../models/users.js';
 import { body, validationResult } from 'express-validator';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 // User registration validation
@@ -154,6 +158,16 @@ const showDashboard = (req, res) => {
     });
 };
 
+// Display all registered users
+const showUsersPage = async (req, res) => {
+    const users = await getAllUsers();
+
+    res.render('users', {
+        title: 'Registered Users',
+        users
+    });
+};
+
 export {
     showUserRegistrationForm,
     processUserRegistrationForm,
@@ -163,5 +177,6 @@ export {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showUsersPage
 };

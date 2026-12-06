@@ -624,3 +624,76 @@ nav button:hover {
     background-color: #ffffff;
     color: #102438;
 }
+
+/* Registered Users Table */
+
+.users-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th {
+    background-color: #0f253d;
+    color: #f1f5f9;
+    padding: 16px 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.users-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #334155;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+    background-color: rgba(148, 163, 184, 0.08);
+}
+
+/* User Role Badges */
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.role-admin {
+    background-color: #134e4a;
+    color: #99f6e4;
+}
+
+.role-user {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.dashboard-return {
+    margin-top: 25px;
+}
+
+/* Responsive Users Table */
+
+@media (max-width: 600px) {
+
+    .users-table th,
+    .users-table td {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+}

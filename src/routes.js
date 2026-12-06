@@ -44,7 +44,8 @@ import {
     processLogout,
     requireLogin,
     showDashboard,
-    requireRole
+    requireRole,
+    showUsersPage
 } from './controllers/users.js';
 
 import { requireAuth } from './middleware/auth.js';
@@ -102,6 +103,9 @@ router.post('/logout', requireAuth, processLogout);
 
 // Protected dashboard route
 router.get('/dashboard', requireLogin, showDashboard);
+
+// Admin-only users page
+router.get('/users', requireLogin, requireRole('admin'), showUsersPage);
 
 // Error-handling test route
 router.get('/test-error', testErrorPage);

@@ -18,7 +18,8 @@ const requireRole = (...allowedRoles) => {
 
         if (!allowedRoles.includes(req.session.user.role_name)) {
             req.flash('error', 'You do not have permission to access this page.');
-            return res.redirect('/');
+            return res.redirect('/dashboard');
+
         }
 
         next();
