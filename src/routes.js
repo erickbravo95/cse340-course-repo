@@ -20,7 +20,9 @@ import {
     processNewProjectForm,
     projectValidation,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processAddVolunteer,
+    processRemoveVolunteer
 } from './controllers/projects.js';
 
 import {
@@ -64,6 +66,10 @@ router.get('/categories', showCategoriesPage);
 router.get('/organization/:id', showOrganizationDetailsPage);
 router.get('/project/:id', showProjectDetailsPage);
 router.get('/category/:id', showCategoryDetailsPage);
+
+// Project volunteer routes - Authenticated users only
+router.post('/project/:id/volunteer', requireAuth, processAddVolunteer);
+router.post('/project/:id/remove-volunteer', requireAuth, processRemoveVolunteer);
 
 // Organization management - Admin only
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);

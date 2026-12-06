@@ -33,6 +33,33 @@
                         <%= project.organization_name %>
                     </a>
                 </p>
+                <% if (user) { %>
+                    <section class="volunteer-section">
+                        <h2>Volunteer Opportunities</h2>
+                
+                        <% if (isVolunteering) { %>
+                            <p class="volunteer-status">
+                                You are volunteering for this project.
+                            </p>
+                
+                            <form action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                                <input type="hidden" name="source" value="project">
+                
+                                <button type="submit" class="btn btn-danger">
+                                    Remove Volunteering
+                                </button>
+                            </form>
+                            <% } else { %>
+                                <p>Interested in helping with this service project?</p>
+                
+                                <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                                    <button type="submit" class="btn">
+                                        Volunteer for this Project
+                                    </button>
+                                </form>
+                                <% } %>
+                    </section>
+                    <% } %>
 
                 <h2>Categories</h2>
 

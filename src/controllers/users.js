@@ -6,6 +6,7 @@ import {
 } from '../models/users.js';
 import { body, validationResult } from 'express-validator';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { getVolunteerProjects } from '../models/volunteers.js';
 // User registration validation
 const userRegistrationValidation = [
     body('name')
@@ -148,14 +149,23 @@ const processLogout = (req, res) => {
 const requireLogin = requireAuth;
 
 // Display the user dashboard
-const showDashboard = (req, res) => {
-    const user = req.session.user;
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name: user.name,
-        email: user.email
-    });
+        const volunteerProjects = await getVolunteerProjects(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            volunteerProjects
+        });
+    } catch (error) {
+        next(error);
+    }
 };
 
 // Display all registered users

@@ -12,12 +12,54 @@
         <p>Username: <%= email %>
         </p>
 
-        <% if (user && user.role_name==='admin' ) { %>
-            <h2>Administration</h2>
-            <p>
-                <a href="/users">View Registered Users</a>
-            </p>
-            <% } %>
+        <h2>My Volunteer Projects</h2>
+
+        <% if (volunteerProjects.length> 0) { %>
+            <div class="volunteer-projects">
+                <% volunteerProjects.forEach(project=> { %>
+                    <article class="volunteer-card">
+                        <h3>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
+                        </h3>
+
+                        <p>
+                            Organization: <%= project.organization_name %>
+                        </p>
+
+                        <p>
+                            Date: <%= new Date(project.date).toLocaleDateString('en-US', { timeZone: 'UTC' }) %>
+                        </p>
+
+                        <p>
+                            Location: <%= project.location %>
+                        </p>
+
+                        <form action="/project/<%= project.project_id %>/remove-volunteer" method="POST">
+                            <input type="hidden" name="source" value="dashboard">
+
+                            <button type="submit" class="btn btn-danger">
+                                Remove Volunteering
+                            </button>
+                        </form>
+                    </article>
+                    <% }); %>
+            </div>
+            <% } else { %>
+                <p>You have not volunteered for any projects yet.</p>
+
+                <p>
+                    <a href="/projects">Explore Service Projects</a>
+                </p>
+                <% } %>
+
+                    <% if (user && user.role_name==='admin' ) { %>
+                        <h2>Administration</h2>
+                        <p>
+                            <a href="/users">View Registered Users</a>
+                        </p>
+                        <% } %>
 
     </main>
 

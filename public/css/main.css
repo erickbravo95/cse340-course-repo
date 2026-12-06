@@ -697,3 +697,124 @@ nav button:hover {
         font-size: 0.85rem;
     }
 }
+
+/* ========================================
+   W06 - Project Volunteer Features
+======================================== */
+
+/* Volunteer section */
+
+.volunteer-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(8, 127, 121, 0.06);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+}
+
+.volunteer-section h2 {
+    margin-top: 0;
+}
+
+.volunteer-status {
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+/* Volunteer buttons */
+
+.volunteer-section .btn,
+.volunteer-card .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--teal);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.volunteer-section .btn:hover,
+.volunteer-card .btn:hover {
+    background-color: var(--teal-dark);
+    transform: translateY(-2px);
+}
+
+/* Remove volunteering button */
+
+.volunteer-section .btn-danger,
+.volunteer-card .btn-danger {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+.volunteer-section .btn-danger:hover,
+.volunteer-card .btn-danger:hover {
+    background-color: #991b1b;
+}
+
+/* Dashboard volunteer projects */
+
+.volunteer-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+}
+
+/* Individual volunteer project card */
+
+.volunteer-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+    transition: transform 0.2s ease;
+}
+
+.volunteer-card:hover {
+    transform: translateY(-3px);
+}
+
+.volunteer-card h3 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+.volunteer-card p {
+    margin: 0 0 0.75rem;
+}
+
+.volunteer-card form {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Mobile responsive volunteer features */
+
+@media (max-width: 600px) {
+    .volunteer-projects {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-section,
+    .volunteer-card {
+        padding: 1.25rem;
+    }
+
+    .volunteer-section .btn,
+    .volunteer-card .btn {
+        width: 100%;
+    }
+}
